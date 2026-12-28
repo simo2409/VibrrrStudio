@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VibrrrStudio</title>
+    <meta
+      name="claude:search"
+      content="Visual editor for designing vibration patterns for mobile apps. You build a sequence of taps, continuous vibrations and pauses on a dark purple timeline, set duration, intensity and frequency, try it on the phone or as sound, and export code for iOS, Android and web. Haptic pattern designer, vibration editor, AHAP generator."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>VibrrrStudio<i aria-hidden="true">.</i></h1>
+      <p>Design vibrations for mobile apps</p>
+    </header>
+
+    <div id="notice" class="alert info" role="status" hidden></div>
+
+    <main class="layout">
+      <section class="editor" id="editor" aria-label="Editor">
+        <div class="stage">
+          <div class="stage-head">
+            <input
+              id="pattern-name"
+              type="text"
+              maxlength="40"
+              aria-label="Pattern name"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="icon" id="undo" data-icon="undo" aria-label="Undo"></button>
+            <button class="icon" id="redo" data-icon="redo" aria-label="Redo"></button>
+          </div>
+          <svg id="timeline" role="img" aria-label="Pattern timeline"></svg>
+          <div class="transport">
+            <button class="button primary large" id="play"></button>
+            <button class="icon" id="loop" data-icon="loop" aria-label="Loop"></button>
+            <button class="icon" id="haptic" data-icon="vibration" aria-label="Vibration"></button>
+            <button class="icon" id="sound" aria-label="Sound"></button>
+          </div>
+        </div>
+
+        <div class="steps" id="steps" role="group" aria-label="Pattern steps"></div>
+        <div class="add-steps" id="add-steps" role="group" aria-label="Add a step">
+          <button class="button outline" data-add="tap" data-icon="plus">Tap</button>
+          <button class="button outline" data-add="continuous" data-icon="plus">Continuous</button>
+          <button class="button outline" data-add="pause" data-icon="plus">Pause</button>
+          <button class="button text" id="recorder-open" data-icon="record">Tap a rhythm</button>
+        </div>
+
+        <div class="card inspector">
+          <div class="inspector-head">
+            <h2 id="step-title"></h2>
+            <button class="icon" id="step-earlier" data-icon="left" aria-label="Move earlier"></button>
+            <button class="icon" id="step-later" data-icon="right" aria-label="Move later"></button>
+            <button
+              class="icon"
+              id="step-duplicate"
+              data-icon="duplicate"
+              aria-label="Duplicate step"
+            ></button>
+            <button class="icon" id="step-delete" data-icon="delete" aria-label="Delete step"></button>
+          </div>
+          <div class="segments" id="step-type" role="group" aria-label="Step type">
+            <button data-value="tap">Tap</button>
+            <button data-value="continuous">Continuous</button>
+            <button data-value="pause">Pause</button>
+          </div>
+          <div class="parameter" id="duration-row">
+            <label for="duration">Duration</label>
+            <span class="number"
+              ><input
+                type="number"
+                id="duration-value"
+                inputmode="numeric"
+                aria-label="Duration in milliseconds"
+              />ms</span
+            >
+            <input type="range" id="duration" step="5" />
+            <small><span>short</span><span>long</span></small>
+          </div>
+          <div class="parameter" id="intensity-row">
+            <label for="intensity">Intensity</label>
+            <span class="number"
+              ><input
+                type="number"
+                id="intensity-value"
+                inputmode="numeric"
+                aria-label="Intensity in percent"
+              />%</span
+            >
+            <input type="range" id="intensity" />
+            <small><span>light</span><span>strong</span></small>
+          </div>
+          <div class="parameter" id="sharpness-row">
+            <label for="sharpness">Frequency</label>
+            <span class="number"
+              ><input
+                type="number"
+                id="sharpness-value"
+                inputmode="numeric"
+                aria-label="Frequency in percent"
+              />%</span
+            >
+            <input type="range" id="sharpness" />
+            <small><span>low, soft</span><span>high, crisp</span></small>
+          </div>
+          <div class="shape-row" id="shape-row">
+            <span class="label" id="shape-label">Shape</span>
+            <div class="segments" id="step-shape" role="group" aria-labelledby="shape-label">
+              <button data-value="steady">Steady</button>
+              <button data-value="rise">Rise</button>
+              <button data-value="fall">Fall</button>
+              <button data-value="swell">Swell</button>
+            </div>
+          </div>
+          <div class="toggles">
+            <label class="toggle"
+              ><input type="checkbox" id="autoplay" /><i></i
+              ><span>Play the step when I change it</span></label
+            >
+            <label class="toggle"
+              ><input type="checkbox" id="simulate" /><i></i
+              ><span
+                >Simulate intensity in the browser
+                <small
+                  >Browsers can only switch the motor on and off: strength is imitated with rapid pulses, and
+                  frequency is only heard in the sound.</small
+                ></span
+              ></label
+            >
+          </div>
+        </div>
+      </section>
+
+      <aside class="library">
+        <div class="library-head">
+          <h2>My patterns</h2>
+          <button class="icon" id="pattern-new" data-icon="plus" aria-label="New pattern"></button>
+        </div>
+        <ul id="patterns" class="list"></ul>
+        <div class="library-actions">
+          <button class="button text" id="pattern-duplicate">Duplicate</button>
+          <button class="button text" id="pattern-delete">Delete</button>
+          <label class="button text" for="pattern-import" tabindex="-1">Import JSON</label>
+          <input type="file" id="pattern-import" class="visually-hidden" accept=".json,application/json" />
+        </div>
+        <h2>Presets</h2>
+        <p class="muted">Tap to play one, “Use” to start from it.</p>
+        <ul id="presets" class="list"></ul>
+      </aside>
+
+      <section class="export card" aria-labelledby="export-title">
+        <h2 id="export-title">Use the pattern in your app</h2>
+        <div class="tabs" id="export-tabs" role="tablist" aria-label="Format"></div>
+        <div id="export-panel" role="tabpanel" tabindex="0">
+          <div class="badges" id="export-support"></div>
+          <p id="export-help"></p>
+          <pre><code id="export-code"></code></pre>
+        </div>
+        <div class="export-actions">
+          <button class="button primary large" id="export-copy">Copy</button>
+          <button class="button outline large" id="export-download">Download</button>
+          <span id="export-status" role="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="recorder" aria-labelledby="recorder-title">
+      <h2 id="recorder-title">Tap a rhythm</h2>
+      <p>Tap briefly for a tap, hold for a continuous vibration. Pauses are recorded for you.</p>
+      <button id="recorder-pad">Tap here</button>
+      <div class="recorder-actions">
+        <button class="button text large" id="recorder-close">Close</button>
+        <button class="button outline large" id="recorder-reset">Start over</button>
+        <button class="button primary large" id="recorder-create">Create pattern</button>
+      </div>
+    </dialog>
+  </body>
+</html>

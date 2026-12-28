@@ -1,0 +1,33 @@
+/* Design tokens. Change these to restyle the page; both themes come from light-dark(). */
+:root {
+  color-scheme: light dark;
+  --surface-page: light-dark(#f6f6f8, #30303d);
+  --surface-container: light-dark(rgba(51, 33, 102, 0.1), rgba(239, 238, 236, 0.2));
+  --text-primary: light-dark(#130735, #f6f6f8);
+  --text-secondary: light-dark(#30303d, #a8a6bb);
+  --action-primary: #6d41e7;
+  --action-primary-text: #f6f6f8;
+  --action-primary-tint: rgba(109, 65, 231, 0.15);
+  --action-primary-on-surface: light-dark(#6d41e7, #a78df1);
+  --neutral-muted: #a8a6bb;
+  --focus-ring: light-dark(#130735, #f6f6f8);
+  --success-fg: light-dark(#1a5f4d, #2acca3);
+  --success-bg: light-dark(#dde8e7, #2e3e45);
+  --warning-fg: light-dark(#805d09, #efb323);
+  --warning-bg: light-dark(#f5eede, #524838);
+  --info-fg: light-dark(#044d95, #73b8fc);
+  --info-bg: light-dark(#dee8f2, #273849);
+  --s1-fill: light-dark(#9f7bf4, #9268f3);
+  --s1-line: light-dark(#7b47f5, #b497f7);
+  --s2-fill: light-dark(#fbb374, #fba860);
+  --s2-line: light-dark(#e36a00, #fcc392);
+  --radius-button: 8px;
+  --radius-container: 10px;
+  --font: Barlow, system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
